@@ -1,7 +1,7 @@
 <img src="https://github.com/google/brax/raw/main/docs/img/brax_logo.gif" width="336" height="80" alt="BRAX"/>
 
 > **WARNING**
-> Only `brax/training` is actively being maintained as of 0.13.0. Instead of `brax/envs`, users should use [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground), all of which train well with `brax/training`. If you want to use Brax for physics simulation, please use MJX available at [github.com/google-deepmind/mujoco](https://github.com/google-deepmind/mujoco) (`pip install mujoco_mjx`) or [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) rather than Brax as a wrapper to MuJoCo physics simulation. We may repurpose `brax` purely as an RL library in the future.
+> `brax` is no longer being maintained. For an active library of RL environments on top of MuJoCo Warp, see [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground). [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) is the successor to MJX-JAX and brax.
 
 Brax is a fast and fully differentiable physics engine used for research and
 development of robotics, human perception, materials science, reinforcement
