@@ -30,6 +30,14 @@ State = envs.State
 Env = envs.Env
 
 
+def _evaluation_unroll(
+    episode_length: int, action_repeat: int
+) -> Tuple[int, int]:
+  """Returns policy steps and executed physics steps for evaluation."""
+  policy_steps = (episode_length + action_repeat - 1) // action_repeat
+  return policy_steps, policy_steps * action_repeat
+
+
 def actor_step(
     env: Env,
     env_state: State,
@@ -109,6 +117,9 @@ class Evaluator:
     """
     self._key = key
     self._eval_walltime = 0.0
+    unroll_length, physics_steps = _evaluation_unroll(
+        episode_length, action_repeat
+    )
 
     eval_env = envs.training.EvalWrapper(eval_env)
     self._eval_state_to_donate = jax.jit(eval_env.reset)(
@@ -125,13 +136,13 @@ class Evaluator:
           eval_first_state,
           eval_policy_fn(policy_params),
           key,
-          unroll_length=episode_length // action_repeat,
+          unroll_length=unroll_length,
       )[0]
 
     self._generate_eval_unroll = jax.jit(
         generate_eval_unroll, donate_argnums=(0,), keep_unused=True
     )
-    self._steps_per_unroll = episode_length * num_eval_envs
+    self._steps_per_unroll = physics_steps * num_eval_envs
 
   def run_evaluation(
       self,
