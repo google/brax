@@ -320,10 +320,10 @@ def safe_norm(
     Norm of the array x.
   """
 
-  is_zero = jp.allclose(x, 0.0)
+  is_zero = jp.all(jp.isclose(x, 0.0), axis=axis, keepdims=True)
   # temporarily swap x with ones if is_zero, then swap back
   x = x + is_zero * 1.0
-  n = jp.linalg.norm(x) * (1.0 - is_zero)
+  n = jp.linalg.norm(x, axis=axis) * (1.0 - jp.squeeze(is_zero, axis=axis))
 
   return n
 
@@ -341,7 +341,10 @@ def normalize(
     A tuple of (normalized array x, the norm).
   """
   norm = safe_norm(x, axis=axis)
-  n = x / (norm + 1e-6 * (norm == 0.0))
+  denom = norm + 1e-6 * (norm == 0.0)
+  if axis is not None:
+    denom = jp.expand_dims(denom, axis=axis)
+  n = x / denom
   return n, norm
 
 
