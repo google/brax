@@ -65,6 +65,38 @@ class MathTest(absltest.TestCase):
     rot = math.from_to(v1, v2)
     np.testing.assert_array_almost_equal(v2, math.rotate(v1, rot))
 
+  def test_safe_norm_axis(self):
+    x = jp.array([[3.0, 4.0], [0.0, 0.0], [5.0, 12.0]])
+    np.testing.assert_allclose(
+        math.safe_norm(x, axis=-1), np.array([5.0, 0.0, 13.0]), atol=1e-6
+    )
+    np.testing.assert_allclose(
+        math.safe_norm(x, axis=0),
+        np.linalg.norm(np.array(x), axis=0),
+        atol=1e-6,
+    )
+    np.testing.assert_allclose(
+        math.safe_norm(x), np.linalg.norm(np.array(x)), atol=1e-6
+    )
+    grad_fn = jax.grad(lambda arr: jp.sum(math.safe_norm(arr, axis=-1)))
+    grad = grad_fn(x)
+    self.assertTrue(bool(jp.all(jp.isfinite(grad))))
+    np.testing.assert_allclose(grad[1], np.array([0.0, 0.0]), atol=1e-6)
+    np.testing.assert_allclose(grad[0], np.array([0.6, 0.8]), atol=1e-6)
+
+  def test_normalize_axis(self):
+    x = jp.array([[3.0, 4.0], [0.0, 0.0]])
+    unit, norm = math.normalize(x, axis=-1)
+    np.testing.assert_allclose(norm, np.array([5.0, 0.0]), atol=1e-6)
+    np.testing.assert_allclose(
+        unit, np.array([[0.6, 0.8], [0.0, 0.0]]), atol=1e-6
+    )
+    unit_all, norm_all = math.normalize(x)
+    np.testing.assert_allclose(norm_all, np.array(5.0), atol=1e-6)
+    np.testing.assert_allclose(
+        unit_all, np.array([[0.6, 0.8], [0.0, 0.0]]), atol=1e-6
+    )
+
 
 class OrthoganalsTest(parameterized.TestCase):
   """Tests the orthogonals function."""
