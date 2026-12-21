@@ -441,9 +441,9 @@ def train(
     jax.tree_util.tree_map(lambda x: x.block_until_ready(), b_metrics)
     t1 = time.monotonic()
     d_length = int(num_envs * demo_length)
-    b_metrics['SPS'] = d_length * epochs / (t1 - t0)
+    b_metrics['SPS'] = d_length * epochs / (t1 - t0)  # pyrefly: ignore[unsupported-operation]
     wall_time += t1 - t0
-    b_metrics['walltime'] = wall_time
+    b_metrics['walltime'] = wall_time  # pyrefly: ignore[unsupported-operation]
     evaluate(training_state, b_metrics)
 
   return (
