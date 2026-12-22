@@ -1,5 +1,7 @@
 <img src="https://github.com/google/brax/raw/main/docs/img/brax_logo.gif" width="336" height="80" alt="BRAX"/>
 
+[English](README.md) | [简体中文](https://github.com/google/brax/blob/main/README.zh.md)
+
 > **WARNING**
 > `brax` is no longer being maintained. For an active library of RL environments on top of MuJoCo Warp, see [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground). [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) is the successor to MJX-JAX and brax.
 
